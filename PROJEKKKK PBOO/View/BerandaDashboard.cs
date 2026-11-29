@@ -402,6 +402,16 @@ namespace PROJEKKKK_PBOO.View
             };
             button.FlatAppearance.BorderSize = 0;
             button.Click += (_, _) => action();
+            button.MouseEnter += (_, _) =>
+            {
+                button.BackColor = Green;
+                button.ForeColor = Color.White;
+            };
+            button.MouseLeave += (_, _) =>
+            {
+                button.BackColor = selected ? Green : Color.White;
+                button.ForeColor = selected ? Color.White : Ink;
+            };
             return button;
         }
 

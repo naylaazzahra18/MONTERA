@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Drawing;
 using System.Windows.Forms;
 using PROJEKKKK_PBOO.Controller;
 using PROJEKKKK_PBOO.Models;
@@ -17,6 +18,7 @@ namespace PROJEKKKK_PBOO.View
         private Form? _halamanAktif;
         private readonly PanenController _panenController = new PanenController();
         private readonly PrediksiService _prediksiService = new PrediksiService();
+        private Button? _menuAktif;
 
         public Beranda() : this(false)
         {
@@ -50,14 +52,91 @@ namespace PROJEKKKK_PBOO.View
 
         private void HubungkanAksi()
         {
+            _menuAktif = btnDashboard;
             btnKeluar.Click += (_, _) => Close();
-            btnKembali.Click += (_, _) => TampilkanDashboard();
-            btnInputPanen.Click += (_, _) => BukaMonitoringPanen();
-            btnMonitoringPanen.Click += (_, _) => BukaMonitoringPanen();
-            btnPrediksiTelur.Click += (_, _) => BukaPrediksiTelur();
-            btnPrediksiAyam.Click += (_, _) => BukaPrediksiAyam();
-            btnMonitoringAyam.Click += (_, _) => BukaMonitoringAyam();
-            btnDashboard.Click += (_, _) => TampilkanDashboard();
+            btnKembali.Click += (_, _) =>
+            {
+                AturMenuAktif(btnDashboard);
+                TampilkanDashboard();
+            };
+            btnInputPanen.Click += (_, _) =>
+            {
+                AturMenuAktif(btnMonitoringPanen);
+                BukaMonitoringPanen();
+            };
+            btnMonitoringPanen.Click += (_, _) =>
+            {
+                AturMenuAktif(btnMonitoringPanen);
+                BukaMonitoringPanen();
+            };
+            btnPrediksiTelur.Click += (_, _) =>
+            {
+                AturMenuAktif(btnPrediksiTelur);
+                BukaPrediksiTelur();
+            };
+            btnPrediksiAyam.Click += (_, _) =>
+            {
+                AturMenuAktif(btnPrediksiAyam);
+                BukaPrediksiAyam();
+            };
+            btnMonitoringAyam.Click += (_, _) =>
+            {
+                AturMenuAktif(btnMonitoringAyam);
+                BukaMonitoringAyam();
+            };
+            btnDashboard.Click += (_, _) =>
+            {
+                AturMenuAktif(btnDashboard);
+                TampilkanDashboard();
+            };
+
+            Button[] tombolMenu =
+            {
+                btnDashboard,
+                btnMonitoringPanen,
+                btnMonitoringAyam,
+                btnPrediksiAyam,
+                btnPrediksiTelur
+            };
+
+            foreach (Button tombol in tombolMenu)
+            {
+                tombol.UseVisualStyleBackColor = false;
+                tombol.MouseEnter += (_, _) =>
+                {
+                    tombol.BackColor = Color.FromArgb(0, 111, 77);
+                    tombol.ForeColor = Color.White;
+                };
+                tombol.MouseLeave += (_, _) =>
+                {
+                    bool aktif = tombol == _menuAktif;
+                    tombol.BackColor = aktif ? Color.FromArgb(0, 111, 77) : Color.White;
+                    tombol.ForeColor = aktif
+                        ? Color.White
+                        : Color.FromArgb(34, 49, 69);
+                };
+            }
+        }
+
+        private void AturMenuAktif(Button menuAktif)
+        {
+            _menuAktif = menuAktif;
+            Button[] tombolMenu =
+            {
+                btnDashboard,
+                btnMonitoringPanen,
+                btnMonitoringAyam,
+                btnPrediksiAyam,
+                btnPrediksiTelur
+            };
+
+            foreach (Button tombol in tombolMenu)
+            {
+                bool aktif = tombol == menuAktif;
+                tombol.BackColor = aktif ? Color.FromArgb(0, 111, 77) : Color.White;
+                tombol.ForeColor = aktif ? Color.White : Color.FromArgb(34, 49, 69);
+                tombol.Font = new Font("Segoe UI", 9F, aktif ? FontStyle.Bold : FontStyle.Regular);
+            }
         }
 
         private void MuatRingkasan()

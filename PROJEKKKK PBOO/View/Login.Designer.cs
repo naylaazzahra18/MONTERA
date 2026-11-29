@@ -161,9 +161,9 @@
             label1.AutoSize = false;
             label1.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
             label1.ForeColor = Color.FromArgb(34, 49, 69);
-            label1.Location = new Point(68, 322);
+            label1.Location = new Point(38, 322);
             label1.Name = "label1";
-            label1.Size = new Size(390, 118);
+            label1.Size = new Size(450, 118);
             label1.TabIndex = 8;
             label1.Text = "MONTERA\r\nSistem Monitoring dan Prediksi Tren Panen\r\nserta Jumlah Ayam Sakit";
             label1.TextAlign = ContentAlignment.MiddleCenter;

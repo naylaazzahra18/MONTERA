@@ -1,46 +1,38 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
+using Npgsql;
 using PROJEKKKK_PBOO.Models;
 
 namespace PROJEKKKK_PBOO.Services
 {
     public class PanenService : IPanenRepository
     {
-        private readonly string _folderData;
-        private readonly string _filePanen;
         private readonly List<DataPanen> _daftarPanen = new List<DataPanen>();
 
         public PanenService()
         {
-            _folderData = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Data");
-            _filePanen = Path.Combine(_folderData, "panen.csv");
-
-            if (!Directory.Exists(_folderData))
-                Directory.CreateDirectory(_folderData);
-
             MuatData();
         }
 
         public void MuatData()
         {
             _daftarPanen.Clear();
-            if (!File.Exists(_filePanen)) return;
+            using NpgsqlConnection connection = PostgresDatabase.OpenConnection();
+            using NpgsqlCommand command = new NpgsqlCommand(
+                "SELECT tanggal, jumlah_total, telur_baik, telur_rusak, keterangan FROM panen ORDER BY tanggal",
+                connection);
+            using NpgsqlDataReader reader = command.ExecuteReader();
 
-            foreach (string baris in File.ReadAllLines(_filePanen))
+            while (reader.Read())
             {
-                if (string.IsNullOrWhiteSpace(baris)) continue;
-                string[] kolom = baris.Split(';');
-                if (kolom.Length < 5) continue;
-
                 _daftarPanen.Add(new DataPanen
                 {
-                    Tanggal = DateTime.Parse(kolom[0]),
-                    JumlahTotal = int.Parse(kolom[1]),
-                    TelurBaik = int.Parse(kolom[2]),
-                    TelurRusak = int.Parse(kolom[3]),
-                    Keterangan = kolom[4]
+                    Tanggal = reader.GetDateTime(0),
+                    JumlahTotal = reader.GetInt32(1),
+                    TelurBaik = reader.GetInt32(2),
+                    TelurRusak = reader.GetInt32(3),
+                    Keterangan = reader.GetString(4)
                 });
             }
         }
@@ -52,25 +44,29 @@ namespace PROJEKKKK_PBOO.Services
 
         public void Tambah(DataPanen data)
         {
-            _daftarPanen.Add(data);
-            _daftarPanen.Sort((a, b) => a.Tanggal.CompareTo(b.Tanggal));
-            SimpanKeFile();
+            ArgumentNullException.ThrowIfNull(data);
+            using NpgsqlConnection connection = PostgresDatabase.OpenConnection();
+            using NpgsqlCommand command = new NpgsqlCommand("""
+                INSERT INTO panen (tanggal, jumlah_total, telur_baik, telur_rusak, keterangan)
+                VALUES (@tanggal, @jumlah_total, @telur_baik, @telur_rusak, @keterangan)
+                """, connection);
+            command.Parameters.AddWithValue("tanggal", data.Tanggal.Date);
+            command.Parameters.AddWithValue("jumlah_total", data.JumlahTotal);
+            command.Parameters.AddWithValue("telur_baik", data.TelurBaik);
+            command.Parameters.AddWithValue("telur_rusak", data.TelurRusak);
+            command.Parameters.AddWithValue("keterangan", data.Keterangan ?? string.Empty);
+            command.ExecuteNonQuery();
+            MuatData();
         }
 
         public void Hapus(DateTime tanggal)
         {
-            _daftarPanen.RemoveAll(d => d.Tanggal.Date == tanggal.Date);
-            SimpanKeFile();
-        }
-
-        private void SimpanKeFile()
-        {
-            List<string> baris = new List<string>();
-            foreach (DataPanen d in _daftarPanen)
-            {
-                baris.Add($"{d.Tanggal:yyyy-MM-dd};{d.JumlahTotal};{d.TelurBaik};{d.TelurRusak};{d.Keterangan}");
-            }
-            File.WriteAllLines(_filePanen, baris);
+            using NpgsqlConnection connection = PostgresDatabase.OpenConnection();
+            using NpgsqlCommand command = new NpgsqlCommand(
+                "DELETE FROM panen WHERE tanggal = @tanggal", connection);
+            command.Parameters.AddWithValue("tanggal", tanggal.Date);
+            command.ExecuteNonQuery();
+            MuatData();
         }
     }
 }
