@@ -98,13 +98,26 @@ namespace PROJEKKKK_PBOO.View
             Panel[] kartu = { cardTotal, cardKualitas, cardRataRata, cardPrediksi, _cardPrediksiAyam };
             const int batasKiri = 26;
             const int jarak = 12;
-            int lebarTersedia = Math.Max(900, contentPanel.ClientSize.Width - (batasKiri * 2));
-            int lebarKartu = (lebarTersedia - (jarak * (kartu.Length - 1))) / kartu.Length;
+            const int jumlahKolom = 3;
+            const int tinggiKartu = 150;
+            const int jarakBaris = 16;
+            const int posisiAtasKartu = 176;
+
+            int lebarTersedia = Math.Max(0, contentPanel.ClientSize.Width - (batasKiri * 2));
+            int lebarKartu = Math.Max(1, (lebarTersedia - (jarak * (jumlahKolom - 1))) / jumlahKolom);
 
             for (int i = 0; i < kartu.Length; i++)
             {
-                kartu[i].Location = new Point(batasKiri + i * (lebarKartu + jarak), 142);
-                kartu[i].Size = new Size(lebarKartu, 130);
+                int baris = i / jumlahKolom;
+                int indeksKolom = i % jumlahKolom;
+                int jumlahKartuPadaBaris = Math.Min(jumlahKolom, kartu.Length - (baris * jumlahKolom));
+                int lebarBaris = (jumlahKartuPadaBaris * lebarKartu) + ((jumlahKartuPadaBaris - 1) * jarak);
+                int posisiKiri = Math.Max(batasKiri, (contentPanel.ClientSize.Width - lebarBaris) / 2);
+
+                kartu[i].Location = new Point(
+                    posisiKiri + indeksKolom * (lebarKartu + jarak),
+                    posisiAtasKartu + baris * (tinggiKartu + jarakBaris));
+                kartu[i].Size = new Size(lebarKartu, tinggiKartu);
             }
         }
 

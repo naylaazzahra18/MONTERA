@@ -617,9 +617,9 @@ namespace PROJEKKKK_PBOO.View
             btnInputPanen.FlatStyle = FlatStyle.Flat;
             btnInputPanen.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             btnInputPanen.ForeColor = Color.White;
-            btnInputPanen.Location = new Point(951, 98);
+            btnInputPanen.Location = new Point(936, 96);
             btnInputPanen.Name = "btnInputPanen";
-            btnInputPanen.Size = new Size(205, 40);
+            btnInputPanen.Size = new Size(220, 44);
             btnInputPanen.TabIndex = 3;
             btnInputPanen.Text = "+  Input Data Panen";
             btnInputPanen.UseVisualStyleBackColor = false;
