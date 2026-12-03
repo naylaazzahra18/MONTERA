@@ -19,7 +19,6 @@ namespace PROJEKKKK_PBOO.View
             panelFilter.Resize += (_, _) => AturLayoutFilter();
             AturLayoutInput();
             AturLayoutFilter();
-            MuatPilihanBulan();
             MuatTabel();
         }
 
@@ -37,34 +36,12 @@ namespace PROJEKKKK_PBOO.View
             int lebar = panelFilter.ClientSize.Width;
             const int margin = 20;
             const int jarak = 12;
-            const int lebarLabelBulan = 100;
-            const int lebarComboMinimum = 170;
-            const int lebarComboMaksimum = 250;
 
-            cmbFilterBulan.Anchor = AnchorStyles.Top | AnchorStyles.Left;
-            int lebarCombo = Math.Min(lebarComboMaksimum, Math.Max(lebarComboMinimum, lebar / 4));
-            cmbFilterBulan.Width = lebarCombo;
-            cmbFilterBulan.Left = lebar - margin - cmbFilterBulan.Width;
-
-            lblFilterBulan.Width = lebarLabelBulan;
-            lblFilterBulan.Left = cmbFilterBulan.Left - jarak - lblFilterBulan.Width;
-
-            btnResetFilter.Left = lblFilterBulan.Left - 20 - btnResetFilter.Width;
+            btnResetFilter.Left = lebar - margin - btnResetFilter.Width;
             btnCari.Left = btnResetFilter.Left - jarak - btnCari.Width;
 
             txtCari.Left = margin;
             txtCari.Width = Math.Max(180, btnCari.Left - jarak - txtCari.Left);
-        }
-
-        private void MuatPilihanBulan()
-        {
-            cmbFilterBulan.Items.Clear();
-            cmbFilterBulan.Items.Add("Semua Bulan");
-            cmbFilterBulan.Items.AddRange(CultureInfo.CurrentCulture.DateTimeFormat.MonthNames
-                .Take(12)
-                .Cast<object>()
-                .ToArray());
-            cmbFilterBulan.SelectedIndex = 0;
         }
 
         private void MuatTabel()
@@ -72,12 +49,6 @@ namespace PROJEKKKK_PBOO.View
             List<DataAyam> seluruhData = _controller.AmbilSemuaData().ToList();
             IEnumerable<IGrouping<DateTime, DataAyam>> perTanggal = seluruhData
                 .GroupBy(item => item.Tanggal.Date);
-
-            if (cmbFilterBulan.SelectedIndex > 0)
-            {
-                int bulan = cmbFilterBulan.SelectedIndex;
-                perTanggal = perTanggal.Where(grup => grup.Key.Month == bulan);
-            }
 
             string kataKunci = txtCari.Text.Trim();
             if (kataKunci.Length > 0)
@@ -171,14 +142,7 @@ namespace PROJEKKKK_PBOO.View
         private void btnResetFilter_Click(object? sender, EventArgs e)
         {
             txtCari.Clear();
-            cmbFilterBulan.SelectedIndex = 0;
             MuatTabel();
-        }
-
-        private void cmbFilterBulan_SelectedIndexChanged(object? sender, EventArgs e)
-        {
-            if (IsHandleCreated)
-                MuatTabel();
         }
 
         private void txtJumlahBaik_TextChanged(object sender, EventArgs e)

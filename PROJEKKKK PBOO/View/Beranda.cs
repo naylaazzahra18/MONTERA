@@ -200,7 +200,7 @@ namespace PROJEKKKK_PBOO.View
 
         private void BukaPrediksiAyam()
         {
-            TampilkanHalaman(new PrediksiAyamSakit(), "Prediksi Kesehatan Ayam");
+            TampilkanHalaman(new PROJEKKKK_PBOO.PrediksiAyam.PrediksiAyamSakit(), "Prediksi Kesehatan Ayam");
         }
 
         private void BukaMonitoringAyam()

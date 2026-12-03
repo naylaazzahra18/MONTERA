@@ -30,35 +30,34 @@ namespace PROJEKKKK_PBOO.Controller
             double? persentaseSebelumnya = null;
 
             foreach (IGrouping<DateTime, DataAyam> grup in perTanggal)
-            {
+            {   
                 int jumlahBaik = grup.Where(data => data.Status == StatusAyam.Baik).Sum(data => data.Jumlah);
                 int jumlahSakit = grup.Where(data => data.Status == StatusAyam.Sakit).Sum(data => data.Jumlah);
-                int jumlahMati = grup.Where(data => data.Status == StatusAyam.Mati).Sum(data => data.Jumlah);
-                int jumlahHidup = jumlahBaik + jumlahSakit;
-                double persentase = jumlahHidup == 0
+                int totalAyam = jumlahBaik + jumlahSakit;
+                double persentase = totalAyam == 0
                     ? 0
-                    : (double)jumlahSakit / jumlahHidup * 100;
+                    : (double)jumlahSakit / totalAyam * 100;
                 string statusTren;
 
-                if (jumlahHidup == 0)
+                if (totalAyam == 0)
                     statusTren = "Tidak ada ayam hidup";
                 else if (!persentaseSebelumnya.HasValue)
                     statusTren = "Data awal";
                 else
-                    statusTren = new PrediksiAyamModel(jumlahHidup, jumlahSakit)
+                    statusTren = new PrediksiAyamSakit(totalAyam, jumlahSakit)
                         .TentukanStatus(persentaseSebelumnya.Value, persentase);
 
                 hasil.Add(new HasilPrediksiAyam
                 {
                     Tanggal = grup.Key,
-                    JumlahAyamHidup = jumlahHidup,
+                    TotalAyam = totalAyam,
                     JumlahAyamSakit = jumlahSakit,
-                    JumlahAyamMati = jumlahMati,
+                    //JumlahAyamMati = jumlahMati,
                     PersentaseSakit = Math.Round(persentase, 2),
                     StatusTren = statusTren
                 });
 
-                if (jumlahHidup > 0)
+                if (totalAyam > 0)
                     persentaseSebelumnya = persentase;
             }
 

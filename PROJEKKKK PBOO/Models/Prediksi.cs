@@ -4,17 +4,16 @@ namespace PROJEKKKK_PBOO.Models
 {
     public class Prediksi
     {
-        private int jumlahAyam;
+        private int totalAyam;
         private int ayamSakit;
-
-        public int JumlahAyam
+        public int TotalAyam
         {
-            get { return jumlahAyam; }
+            get { return totalAyam; }
             private set
             {
                 if (value <= 0)
                     throw new ArgumentException("Jumlah ayam harus lebih dari 0");
-                jumlahAyam = value;
+                totalAyam = value;
             }
         }
         public int AyamSakit
@@ -27,17 +26,17 @@ namespace PROJEKKKK_PBOO.Models
                 ayamSakit = value;
             }
         }
-        public Prediksi(int jumlahAyam, int ayamSakit)
+        public Prediksi(int totalAyam, int ayamSakit)
         {
-            JumlahAyam = jumlahAyam;
+            TotalAyam = totalAyam;
             AyamSakit = ayamSakit;
 
-            if (ayamSakit > jumlahAyam)
+            if (ayamSakit > totalAyam)
                 throw new ArgumentException("Ayam sakit tidak boleh melebihi jumlah ayam");
         }
         public virtual double HitungPersentase()
         {
-            return (double)AyamSakit / JumlahAyam * 100;
+            return (double)AyamSakit / TotalAyam * 100;
         }
 
         public virtual string TentukanStatus(double sebelumnya, double sekarang)

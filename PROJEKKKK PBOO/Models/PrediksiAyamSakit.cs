@@ -3,10 +3,10 @@
 namespace PROJEKKKK_PBOO.Models
 {
     // Inharitance 
-    public class PrediksiAyamModel : Prediksi
+    public class PrediksiAyamSakit : Prediksi
     {
-        public PrediksiAyamModel(int jumlahAyam, int ayamSakit)
-            : base(jumlahAyam, ayamSakit) { }
+        public PrediksiAyamSakit(int totalAyam, int ayamSakit)
+            : base(totalAyam, ayamSakit) { }
 
         // Override
         public override double HitungPersentase()
@@ -16,8 +16,8 @@ namespace PROJEKKKK_PBOO.Models
 
         public override string TentukanStatus(double sebelumnya, double sekarang)
         {
-            if (sekarang > sebelumnya) return "Meningkat (perlu perhatian)";
-            if (sekarang < sebelumnya) return "Menurun (membaik)";
+            if (sekarang > sebelumnya) return "Meningkat";
+            if (sekarang < sebelumnya) return "Menurun";
             return "Stabil";
         }
     }

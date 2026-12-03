@@ -480,7 +480,7 @@ namespace PROJEKKKK_PBOO.View
 
         private void BukaPrediksiAyam()
         {
-            using PrediksiAyamSakit form = new PrediksiAyamSakit();
+            using PROJEKKKK_PBOO.PrediksiAyam.PrediksiAyamSakit form = new PROJEKKKK_PBOO.PrediksiAyam.PrediksiAyamSakit();
             form.ShowDialog(FindForm());
         }
 

@@ -11,7 +11,6 @@ namespace PROJEKKKK_PBOO.View
         private System.Windows.Forms.Label lblTanggal;
         private System.Windows.Forms.Label lblJumlah;
         private System.Windows.Forms.Label lblKeterangan;
-        private System.Windows.Forms.Label lblFilterBulan;
         private System.Windows.Forms.DateTimePicker dtpTanggal;
         private System.Windows.Forms.TextBox txtJumlahBaik;
         private System.Windows.Forms.TextBox txtJumlahSakit;
@@ -20,7 +19,6 @@ namespace PROJEKKKK_PBOO.View
         private System.Windows.Forms.Button btnReset;
         private System.Windows.Forms.Button btnHapus;
         private System.Windows.Forms.TextBox txtCari;
-        private System.Windows.Forms.ComboBox cmbFilterBulan;
         private System.Windows.Forms.Button btnCari;
         private System.Windows.Forms.Button btnResetFilter;
         private System.Windows.Forms.DataGridView dgvAyam;
@@ -50,8 +48,6 @@ namespace PROJEKKKK_PBOO.View
             txtCari = new TextBox();
             btnCari = new Button();
             btnResetFilter = new Button();
-            lblFilterBulan = new Label();
-            cmbFilterBulan = new ComboBox();
             lblJudul = new Label();
             lblPetunjuk = new Label();
             lblRingkasan = new Label();
@@ -186,8 +182,6 @@ namespace PROJEKKKK_PBOO.View
             panelFilter.Controls.Add(txtCari);
             panelFilter.Controls.Add(btnCari);
             panelFilter.Controls.Add(btnResetFilter);
-            panelFilter.Controls.Add(lblFilterBulan);
-            panelFilter.Controls.Add(cmbFilterBulan);
             panelFilter.Location = new Point(24, 316);
             panelFilter.Name = "panelFilter";
             panelFilter.Size = new Size(1240, 72);
@@ -223,25 +217,6 @@ namespace PROJEKKKK_PBOO.View
             btnResetFilter.TabIndex = 2;
             btnResetFilter.Text = "Reset";
             btnResetFilter.Click += btnResetFilter_Click;
-            // 
-            // lblFilterBulan
-            // 
-            lblFilterBulan.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            lblFilterBulan.Location = new Point(730, 22);
-            lblFilterBulan.Name = "lblFilterBulan";
-            lblFilterBulan.Size = new Size(110, 24);
-            lblFilterBulan.TabIndex = 3;
-            lblFilterBulan.Text = "FILTER BULAN";
-            // 
-            // cmbFilterBulan
-            // 
-            cmbFilterBulan.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            cmbFilterBulan.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbFilterBulan.Location = new Point(850, 19);
-            cmbFilterBulan.Name = "cmbFilterBulan";
-            cmbFilterBulan.Size = new Size(250, 28);
-            cmbFilterBulan.TabIndex = 4;
-            cmbFilterBulan.SelectedIndexChanged += cmbFilterBulan_SelectedIndexChanged;
             // 
             // lblJudul
             // 

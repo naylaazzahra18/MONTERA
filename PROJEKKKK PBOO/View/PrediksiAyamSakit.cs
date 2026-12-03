@@ -39,7 +39,7 @@ namespace PROJEKKKK_PBOO.PrediksiAyam
             {
                 dgvHasil.Rows.Add(
                     data.Tanggal.ToString("dd/MM/yyyy", CultureInfo.CurrentCulture),
-                    data.JumlahAyamHidup.ToString("N0", CultureInfo.CurrentCulture),
+                    data.TotalAyam.ToString("N0", CultureInfo.CurrentCulture),
                     data.JumlahAyamSakit.ToString("N0", CultureInfo.CurrentCulture),
                     data.PersentaseSakit.ToString("F2", CultureInfo.CurrentCulture) + "%",
                     data.StatusTren);
@@ -53,7 +53,7 @@ namespace PROJEKKKK_PBOO.PrediksiAyam
 
             HasilPrediksiAyam terbaru = hasil[hasil.Count - 1];
             lblRingkasan.Text = $"Data terbaru {terbaru.Tanggal.ToString("dd MMM yyyy", CultureInfo.GetCultureInfo("id-ID"))}  |  " +
-                $"Total ayam {terbaru.JumlahAyamHidup:N0}  |  Ayam sakit: {terbaru.JumlahAyamSakit:N0} ({terbaru.PersentaseSakit:F2}%)  |  Tren: {terbaru.StatusTren}.";
+                $"Total ayam {terbaru.TotalAyam:N0}  |  Ayam sakit: {terbaru.JumlahAyamSakit:N0} ({terbaru.PersentaseSakit:F2}%)  |  Tren: {terbaru.StatusTren}.";
         }
     }
 }
