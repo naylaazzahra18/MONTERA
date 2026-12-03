@@ -12,7 +12,7 @@ namespace PROJEKKKK_PBOO.Services
 
         public static string ConnectionString =>
             Environment.GetEnvironmentVariable("MONTERA_CONNECTION_STRING")
-            ?? "Host=localhost;Port=5432;Database=PROJEK PBO;Username=postgres;Password=hafidd";
+            ?? "Host=localhost;Port=5432;Database=montera;Username=postgres;Password=Nay186";
 
         public static NpgsqlConnection OpenConnection()
         {

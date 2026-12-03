@@ -18,6 +18,11 @@ namespace PROJEKKKK_PBOO.View
         private Form? _halamanAktif;
         private readonly PanenController _panenController = new PanenController();
         private readonly PrediksiService _prediksiService = new PrediksiService();
+        private readonly AyamService _ayamService = new AyamService();
+        private readonly PrediksiAyamController _prediksiAyamController;
+        private readonly Label _lblPrediksiAyamSakitValue = new Label();
+        private readonly Label _lblPrediksiAyamSakitNote = new Label();
+        private readonly Panel _cardPrediksiAyam = new Panel();
         private Button? _menuAktif;
 
         public Beranda() : this(false)
@@ -28,9 +33,79 @@ namespace PROJEKKKK_PBOO.View
         {
             InitializeComponent();
             _isOwner = isOwner;
+            _prediksiAyamController = new PrediksiAyamController(_ayamService);
             TerapkanPeran();
             HubungkanAksi();
+            HapusRiwayatPanenDariDashboard();
+            TambahkanKartuPrediksiAyam();
+            contentPanel.Resize += (_, _) => AturLayoutKartuDashboard();
+            AturLayoutKartuDashboard();
             MuatRingkasan();
+        }
+
+        private void HapusRiwayatPanenDariDashboard()
+        {
+            Control[] kontrolRiwayat =
+            {
+                lblTabelJudul,
+                lblTabelPetunjuk,
+                dgvPanenTerbaru,
+                lblCatatanKaki
+            };
+
+            foreach (Control kontrol in kontrolRiwayat)
+            {
+                contentPanel.Controls.Remove(kontrol);
+                kontrol.Dispose();
+            }
+
+            contentPanel.AutoScroll = false;
+        }
+
+        private void TambahkanKartuPrediksiAyam()
+        {
+            _cardPrediksiAyam.BackColor = Color.White;
+            _cardPrediksiAyam.Name = "cardPrediksiAyam";
+            _cardPrediksiAyam.Padding = new Padding(14, 12, 10, 8);
+            _cardPrediksiAyam.Size = new Size(210, 130);
+
+            Label caption = new Label
+            {
+                Dock = DockStyle.Top,
+                Font = new Font("Segoe UI", 8F, FontStyle.Bold),
+                ForeColor = Color.FromArgb(105, 121, 139),
+                Height = 24,
+                Text = "PREDIKSI AYAM SAKIT (%)"
+            };
+            _lblPrediksiAyamSakitValue.Dock = DockStyle.Top;
+            _lblPrediksiAyamSakitValue.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
+            _lblPrediksiAyamSakitValue.ForeColor = Color.FromArgb(34, 49, 69);
+            _lblPrediksiAyamSakitValue.Height = 48;
+            _lblPrediksiAyamSakitValue.Text = "—";
+            _lblPrediksiAyamSakitNote.Dock = DockStyle.Fill;
+            _lblPrediksiAyamSakitNote.Font = new Font("Segoe UI", 8F);
+            _lblPrediksiAyamSakitNote.ForeColor = Color.FromArgb(105, 121, 139);
+            _lblPrediksiAyamSakitNote.Text = "Belum ada data monitoring ayam";
+
+            _cardPrediksiAyam.Controls.Add(_lblPrediksiAyamSakitNote);
+            _cardPrediksiAyam.Controls.Add(_lblPrediksiAyamSakitValue);
+            _cardPrediksiAyam.Controls.Add(caption);
+            contentPanel.Controls.Add(_cardPrediksiAyam);
+        }
+
+        private void AturLayoutKartuDashboard()
+        {
+            Panel[] kartu = { cardTotal, cardKualitas, cardRataRata, cardPrediksi, _cardPrediksiAyam };
+            const int batasKiri = 26;
+            const int jarak = 12;
+            int lebarTersedia = Math.Max(900, contentPanel.ClientSize.Width - (batasKiri * 2));
+            int lebarKartu = (lebarTersedia - (jarak * (kartu.Length - 1))) / kartu.Length;
+
+            for (int i = 0; i < kartu.Length; i++)
+            {
+                kartu[i].Location = new Point(batasKiri + i * (lebarKartu + jarak), 142);
+                kartu[i].Size = new Size(lebarKartu, 130);
+            }
         }
 
         private void TerapkanPeran()
@@ -145,6 +220,7 @@ namespace PROJEKKKK_PBOO.View
                 .OrderByDescending(item => item.Tanggal)
                 .ToList();
             List<HasilPrediksi> prediksi = _prediksiService.BuatRiwayatPrediksi(data);
+            IReadOnlyList<HasilPrediksiAyam> prediksiAyam = _prediksiAyamController.AmbilRiwayatPrediksi();
             int jumlahHari = data.Count;
             int total = data.Sum(item => item.JumlahTotal);
             int baik = data.Sum(item => item.TelurBaik);
@@ -158,6 +234,16 @@ namespace PROJEKKKK_PBOO.View
             lblTotalValue.Text = total.ToString("N0", lokal);
             lblKualitasValue.Text = jumlahHari == 0 ? "—" : kualitas.ToString("F1", lokal) + "%";
             lblRataValue.Text = jumlahHari == 0 ? "—" : rataHarian.ToString("N0", lokal);
+
+            HasilPrediksiAyam? prediksiAyamTerbaru = prediksiAyam
+                .OrderByDescending(item => item.Tanggal)
+                .FirstOrDefault();
+            _lblPrediksiAyamSakitValue.Text = prediksiAyamTerbaru == null
+                ? "—"
+                : prediksiAyamTerbaru.PersentaseSakit.ToString("F1", lokal) + "%";
+            _lblPrediksiAyamSakitNote.Text = prediksiAyamTerbaru == null
+                ? "Belum ada data monitoring ayam"
+                : $"{prediksiAyamTerbaru.Tanggal:dd MMM yyyy} • {prediksiAyamTerbaru.StatusTren}";
 
             if (prediksi.Count == 0)
             {
@@ -175,22 +261,6 @@ namespace PROJEKKKK_PBOO.View
                 lblStatusData.Text = $"●  {jumlahHari} hari tercatat     •     {baik:N0} telur baik     •     {rusak:N0} telur rusak";
             }
 
-            dgvPanenTerbaru.Rows.Clear();
-            Dictionary<DateTime, HasilPrediksi> hasilPerTanggal = prediksi
-                .ToDictionary(item => item.TanggalPanen.Date);
-            foreach (DataPanen panen in data.Take(8))
-            {
-                hasilPerTanggal.TryGetValue(panen.Tanggal.Date, out HasilPrediksi? hasil);
-                dgvPanenTerbaru.Rows.Add(
-                    panen.Tanggal.ToString("dd MMM yyyy", lokal),
-                    panen.JumlahTotal.ToString("N0", lokal),
-                    panen.TelurBaik.ToString("N0", lokal),
-                    panen.TelurRusak.ToString("N0", lokal),
-                    panen.PersentaseBaik.ToString("F1", lokal) + "%",
-                    hasil?.TanggalPrediksi.ToString("dd MMM yyyy", lokal) ?? "—",
-                    hasil?.PerkiraanTelurBaik.ToString("N0", lokal) ?? "—",
-                    panen.Keterangan);
-            }
         }
 
         private void BukaMonitoringPanen()

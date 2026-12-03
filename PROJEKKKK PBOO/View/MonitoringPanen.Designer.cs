@@ -42,7 +42,6 @@
             Telurbaik = new DataGridViewTextBoxColumn();
             Telurrusak = new DataGridViewTextBoxColumn();
             Keterangan = new DataGridViewTextBoxColumn();
-            PersentaseBaik = new DataGridViewTextBoxColumn();
             dtpTanggal = new DateTimePicker();
             txtTotal = new TextBox();
             txtBaik = new TextBox();
@@ -122,7 +121,7 @@
             dgvPanen.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             dgvPanen.DefaultCellStyle.BackColor = Color.White;
             dgvPanen.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvPanen.Columns.AddRange(new DataGridViewColumn[] { Tanggal, JumlahTotal, Telurbaik, Telurrusak, PersentaseBaik, Keterangan });
+            dgvPanen.Columns.AddRange(new DataGridViewColumn[] { Tanggal, JumlahTotal, Telurbaik, Telurrusak, Keterangan });
             dgvPanen.Location = new Point(43, 395);
             dgvPanen.Name = "dgvPanen";
             dgvPanen.RowHeadersWidth = 51;
@@ -156,13 +155,6 @@
             Telurrusak.MinimumWidth = 6;
             Telurrusak.Name = "Telurrusak";
             Telurrusak.Width = 125;
-            // 
-            // Keterangan
-            // 
-            PersentaseBaik.HeaderText = "Persentase Baik (%)";
-            PersentaseBaik.MinimumWidth = 6;
-            PersentaseBaik.Name = "Persen";
-            PersentaseBaik.Width = 125;
             // 
             // Keterangan
             // 
@@ -421,7 +413,7 @@
             cmbFilterBulan.Size = new Size(250, 34);
             label7.Location = new Point(28, 364);
             label7.Size = new Size(1080, 30);
-            label7.Text = "📋 Riwayat Panen  |  Persentase telur baik = telur baik ÷ total panen × 100%";
+            label7.Text = "📋 Riwayat Panen";
             label7.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
             dgvPanen.Location = new Point(28, 402);
             dgvPanen.Size = new Size(1172, 330);
@@ -484,7 +476,6 @@
         private DataGridViewTextBoxColumn JumlahTotal;
         private DataGridViewTextBoxColumn Telurbaik;
         private DataGridViewTextBoxColumn Telurrusak;
-        private DataGridViewTextBoxColumn PersentaseBaik;
         private DataGridViewTextBoxColumn Keterangan;
         private DateTimePicker dateTimePicker1;
         private DateTimePicker dtpTanggal;

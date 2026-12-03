@@ -85,7 +85,6 @@ namespace PROJEKKKK_PBOO.View
                     d.JumlahTotal,
                     d.TelurBaik,
                     d.TelurRusak,
-                    d.PersentaseBaik.ToString("F2") + " %",
                     d.Keterangan);
             }
         }
@@ -101,9 +100,8 @@ namespace PROJEKKKK_PBOO.View
 
             int totalTelur = data.Sum(d => d.JumlahTotal);
             int totalBaik = data.Sum(d => d.TelurBaik);
-            double rataRataPersen = totalTelur == 0 ? 0 : (double)totalBaik / totalTelur * 100;
 
-            lblTotal.Text = $"Total Data: {data.Count} Hari  |  Total Telur: {totalTelur:N0} Butir  |  Telur Baik: {totalBaik:N0} Butir ({rataRataPersen:F2}%)";
+            lblTotal.Text = $"Total Data: {data.Count} Hari  |  Total Telur: {totalTelur:N0} Butir  |  Telur Baik: {totalBaik:N0} Butir";
         }
 
         // 3. Event tombol Simpan Data

@@ -29,11 +29,16 @@ namespace PROJEKKKK_PBOO.View
         private readonly Label _summaryQuality = new Label();
         private readonly Label _summaryDaily = new Label();
         private readonly Label _summaryForecast = new Label();
+        private readonly Label _summaryPrediksiAyamSakit = new Label();
         private readonly Label _forecastDate = new Label();
+        private readonly Label _prediksiAyamSakitNote = new Label();
+        private readonly AyamService _ayamService = new AyamService();
+        private readonly PrediksiAyamController _prediksiAyamController;
 
         public BerandaDashboard(bool isOwner)
         {
             _isOwner = isOwner;
+            _prediksiAyamController = new PrediksiAyamController(_ayamService);
             Dock = DockStyle.Fill;
             BackColor = Canvas;
             BuildLayout();
@@ -246,18 +251,19 @@ namespace PROJEKKKK_PBOO.View
                 Location = new Point(24, 136),
                 Size = new Size(1000, 126),
                 Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
-                ColumnCount = 4,
+                ColumnCount = 5,
                 RowCount = 1,
                 BackColor = Canvas,
                 Margin = Padding.Empty
             };
-            for (int i = 0; i < 4; i++)
-                cards.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+            for (int i = 0; i < 5; i++)
+                cards.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20F));
             cards.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             cards.Controls.Add(BuatKartu("TOTAL TELUR TERDATA", _summaryTotal, "Butir tercatat di semua tanggal"), 0, 0);
             cards.Controls.Add(BuatKartu("KUALITAS TELUR BAIK", _summaryQuality, "Telur baik ÷ total panen"), 1, 0);
             cards.Controls.Add(BuatKartu("RATA-RATA PANEN", _summaryDaily, "Telur per hari pencatatan"), 2, 0);
             cards.Controls.Add(BuatKartu("PERKIRAAN BERIKUTNYA", _summaryForecast, _forecastDate), 3, 0);
+            cards.Controls.Add(BuatKartu("PREDIKSI AYAM SAKIT", _summaryPrediksiAyamSakit, _prediksiAyamSakitNote), 4, 0);
 
             Label tableTitle = new Label
             {
@@ -421,6 +427,7 @@ namespace PROJEKKKK_PBOO.View
                 .OrderByDescending(item => item.Tanggal)
                 .ToList();
             List<HasilPrediksi> prediksi = _prediksiService.BuatRiwayatPrediksi(data);
+            IReadOnlyList<HasilPrediksiAyam> prediksiAyam = _prediksiAyamController.AmbilRiwayatPrediksi();
             int jumlahHari = data.Count;
             int total = data.Sum(item => item.JumlahTotal);
             int baik = data.Sum(item => item.TelurBaik);
@@ -431,6 +438,16 @@ namespace PROJEKKKK_PBOO.View
             _summaryTotal.Text = total.ToString("N0", CultureInfo.GetCultureInfo("id-ID"));
             _summaryQuality.Text = jumlahHari == 0 ? "—" : kualitas.ToString("F1", CultureInfo.GetCultureInfo("id-ID")) + "%";
             _summaryDaily.Text = jumlahHari == 0 ? "—" : rataHarian.ToString("N0", CultureInfo.GetCultureInfo("id-ID"));
+
+            HasilPrediksiAyam? prediksiAyamTerbaru = prediksiAyam
+                .OrderByDescending(item => item.Tanggal)
+                .FirstOrDefault();
+            _summaryPrediksiAyamSakit.Text = prediksiAyamTerbaru == null
+                ? "—"
+                : prediksiAyamTerbaru.JumlahAyamSakit.ToString("N0", CultureInfo.GetCultureInfo("id-ID"));
+            _prediksiAyamSakitNote.Text = prediksiAyamTerbaru == null
+                ? "Belum ada data monitoring ayam"
+                : $"{prediksiAyamTerbaru.Tanggal:dd MMM yyyy} • {prediksiAyamTerbaru.StatusTren}";
 
             if (prediksi.Count == 0)
             {
@@ -476,6 +493,7 @@ namespace PROJEKKKK_PBOO.View
         {
             using MonitoringAyam form = new MonitoringAyam();
             form.ShowDialog(FindForm());
+            MuatRingkasan();
         }
 
         private void BukaPrediksiAyam()
