@@ -42,7 +42,9 @@ namespace PROJEKKKK_PBOO.PrediksiAyam
                     data.TotalAyam.ToString("N0", CultureInfo.CurrentCulture),
                     data.JumlahAyamSakit.ToString("N0", CultureInfo.CurrentCulture),
                     data.PersentaseSakit.ToString("F2", CultureInfo.CurrentCulture) + "%",
-                    data.StatusTren);
+                    data.StatusTren,
+                    data.TanggalPrediksi.ToString("dd/MM/yyyy", CultureInfo.CurrentCulture),
+                    data.PerkiraanAyamMati.ToString("N0", CultureInfo.CurrentCulture));
             }
 
             if (hasil.Count == 0)
@@ -53,7 +55,8 @@ namespace PROJEKKKK_PBOO.PrediksiAyam
 
             HasilPrediksiAyam terbaru = hasil[hasil.Count - 1];
             lblRingkasan.Text = $"Data terbaru {terbaru.Tanggal.ToString("dd MMM yyyy", CultureInfo.GetCultureInfo("id-ID"))}  |  " +
-                $"Total ayam {terbaru.TotalAyam:N0}  |  Ayam sakit: {terbaru.JumlahAyamSakit:N0} ({terbaru.PersentaseSakit:F2}%)  |  Tren: {terbaru.StatusTren}.";
+                $"Total ayam {terbaru.TotalAyam:N0}  |  Ayam sakit: {terbaru.JumlahAyamSakit:N0} ({terbaru.PersentaseSakit:F2}%)  |  " +
+                $"Prediksi {terbaru.TanggalPrediksi:dd MMM yyyy}: sekitar {terbaru.PerkiraanAyamMati:N0} ayam mati.";
         }
     }
 }

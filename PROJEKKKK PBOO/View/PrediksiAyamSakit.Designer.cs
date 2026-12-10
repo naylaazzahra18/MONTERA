@@ -57,6 +57,8 @@
             AyamSakit = new DataGridViewTextBoxColumn();
             Persentase = new DataGridViewTextBoxColumn();
             Status = new DataGridViewTextBoxColumn();
+            TanggalPrediksi = new DataGridViewTextBoxColumn();
+            PerkiraanAyamMati = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvHasil).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             panelInput.SuspendLayout();
@@ -133,7 +135,7 @@
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             dgvHasil.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvHasil.ColumnHeadersHeight = 38;
-            dgvHasil.Columns.AddRange(new DataGridViewColumn[] { Tanggal, JumlahAyam, AyamSakit, Persentase, Status });
+            dgvHasil.Columns.AddRange(new DataGridViewColumn[] { Tanggal, JumlahAyam, AyamSakit, Persentase, Status, TanggalPrediksi, PerkiraanAyamMati });
             dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle4.BackColor = SystemColors.Window;
             dataGridViewCellStyle4.Font = new Font("Segoe UI", 9F);
@@ -260,7 +262,7 @@
             lblJudulRiwayat.Name = "lblJudulRiwayat";
             lblJudulRiwayat.Size = new Size(700, 28);
             lblJudulRiwayat.TabIndex = 15;
-            lblJudulRiwayat.Text = "Riwayat Kesehatan & Tren Ayam";
+            lblJudulRiwayat.Text = "Riwayat Kesehatan, Tren & Prediksi Ayam";
             // 
             // lblJudul
             // 
@@ -318,6 +320,20 @@
             Status.Name = "Status";
             Status.ReadOnly = true;
             // 
+            // TanggalPrediksi
+            // 
+            TanggalPrediksi.HeaderText = "Prediksi untuk Tanggal";
+            TanggalPrediksi.MinimumWidth = 6;
+            TanggalPrediksi.Name = "TanggalPrediksi";
+            TanggalPrediksi.ReadOnly = true;
+            // 
+            // PerkiraanAyamMati
+            // 
+            PerkiraanAyamMati.HeaderText = "Perkiraan Ayam Mati (dari Ayam Sakit)";
+            PerkiraanAyamMati.MinimumWidth = 6;
+            PerkiraanAyamMati.Name = "PerkiraanAyamMati";
+            PerkiraanAyamMati.ReadOnly = true;
+            // 
             // PrediksiAyamSakit
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -365,5 +381,7 @@
         private DataGridViewTextBoxColumn AyamSakit;
         private DataGridViewTextBoxColumn Persentase;
         private DataGridViewTextBoxColumn Status;
+        private DataGridViewTextBoxColumn TanggalPrediksi;
+        private DataGridViewTextBoxColumn PerkiraanAyamMati;
     }
 }

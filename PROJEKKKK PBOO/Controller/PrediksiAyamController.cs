@@ -27,6 +27,7 @@ namespace PROJEKKKK_PBOO.Controller
                 .OrderBy(grup => grup.Key)
                 .ToList();
             List<HasilPrediksiAyam> hasil = new List<HasilPrediksiAyam>();
+            List<int> riwayatAyamSakit = new List<int>();
             double? persentaseSebelumnya = null;
 
             foreach (IGrouping<DateTime, DataAyam> grup in perTanggal)
@@ -34,6 +35,13 @@ namespace PROJEKKKK_PBOO.Controller
                 int jumlahBaik = grup.Where(data => data.Status == StatusAyam.Baik).Sum(data => data.Jumlah);
                 int jumlahSakit = grup.Where(data => data.Status == StatusAyam.Sakit).Sum(data => data.Jumlah);
                 int totalAyam = jumlahBaik + jumlahSakit;
+                riwayatAyamSakit.Add(jumlahSakit);
+                int awalAcuan = Math.Max(0, riwayatAyamSakit.Count - 3);
+                int jumlahDataAcuan = riwayatAyamSakit.Count - awalAcuan;
+                double rataRataAyamSakit = riwayatAyamSakit
+                    .Skip(awalAcuan)
+                    .Take(jumlahDataAcuan)
+                    .Average();
                 double persentase = totalAyam == 0
                     ? 0
                     : (double)jumlahSakit / totalAyam * 100;
@@ -50,9 +58,11 @@ namespace PROJEKKKK_PBOO.Controller
                 hasil.Add(new HasilPrediksiAyam
                 {
                     Tanggal = grup.Key,
+                    TanggalPrediksi = grup.Key.AddDays(1),
                     TotalAyam = totalAyam,
                     JumlahAyamSakit = jumlahSakit,
-                    //JumlahAyamMati = jumlahMati,
+                    PerkiraanAyamMati = (int)Math.Round(rataRataAyamSakit, MidpointRounding.AwayFromZero),
+                    JumlahDataAcuan = jumlahDataAcuan,
                     PersentaseSakit = Math.Round(persentase, 2),
                     StatusTren = statusTren
                 });

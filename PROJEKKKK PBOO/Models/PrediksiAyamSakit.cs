@@ -10,15 +10,15 @@ namespace PROJEKKKK_PBOO.Models
 
         // Override
         public override double HitungPersentase()
-        {
+        {   
             return Math.Round(base.HitungPersentase(), 2);
         }
 
         public override string TentukanStatus(double sebelumnya, double sekarang)
         {
-            if (sekarang > sebelumnya) return "Meningkat";
-            if (sekarang < sebelumnya) return "Menurun";
-            return "Stabil";
+            if (sekarang > sebelumnya) return "Status Meningkat";
+            if (sekarang < sebelumnya) return "Status Menurun";
+            return "Status Stabil";
         }
     }
 }
