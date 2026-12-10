@@ -10,6 +10,7 @@ namespace PROJEKKKK_PBOO.View
         private System.Windows.Forms.Label lblRingkasan;
         private System.Windows.Forms.Label lblTanggal;
         private System.Windows.Forms.Label lblJumlah;
+        private System.Windows.Forms.Label lblJumlahSakit;
         private System.Windows.Forms.Label lblKeterangan;
         private System.Windows.Forms.DateTimePicker dtpTanggal;
         private System.Windows.Forms.TextBox txtJumlahBaik;
@@ -22,6 +23,13 @@ namespace PROJEKKKK_PBOO.View
         private System.Windows.Forms.Button btnCari;
         private System.Windows.Forms.Button btnResetFilter;
         private System.Windows.Forms.DataGridView dgvAyam;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colTanggal;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colGejala;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colAyam;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colSakit;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colTanggalPrediksi;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colPrediksiMati;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colDataAcuan;
 
         protected override void Dispose(bool disposing)
         {
@@ -37,6 +45,7 @@ namespace PROJEKKKK_PBOO.View
             lblTanggal = new Label();
             dtpTanggal = new DateTimePicker();
             lblJumlah = new Label();
+            lblJumlahSakit = new Label();
             txtJumlahBaik = new TextBox();
             txtJumlahSakit = new TextBox();
             lblKeterangan = new Label();
@@ -56,6 +65,9 @@ namespace PROJEKKKK_PBOO.View
             colGejala = new DataGridViewTextBoxColumn();
             colAyam = new DataGridViewTextBoxColumn();
             colSakit = new DataGridViewTextBoxColumn();
+            colTanggalPrediksi = new DataGridViewTextBoxColumn();
+            colPrediksiMati = new DataGridViewTextBoxColumn();
+            colDataAcuan = new DataGridViewTextBoxColumn();
             panelInput.SuspendLayout();
             panelFilter.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvAyam).BeginInit();
@@ -68,6 +80,7 @@ namespace PROJEKKKK_PBOO.View
             panelInput.Controls.Add(lblTanggal);
             panelInput.Controls.Add(dtpTanggal);
             panelInput.Controls.Add(lblJumlah);
+            panelInput.Controls.Add(lblJumlahSakit);
             panelInput.Controls.Add(txtJumlahBaik);
             panelInput.Controls.Add(txtJumlahSakit);
             panelInput.Controls.Add(lblKeterangan);
@@ -101,17 +114,26 @@ namespace PROJEKKKK_PBOO.View
             lblJumlah.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             lblJumlah.Location = new Point(260, 18);
             lblJumlah.Name = "lblJumlah";
-            lblJumlah.Size = new Size(330, 24);
+            lblJumlah.Size = new Size(155, 24);
             lblJumlah.TabIndex = 2;
-            lblJumlah.Text = "JUMLAH AYAM";
+            lblJumlah.Text = "JUMLAH AYAM BAIK";
+            // 
+            // lblJumlahSakit
+            // 
+            lblJumlahSakit.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblJumlahSakit.Location = new Point(440, 18);
+            lblJumlahSakit.Name = "lblJumlahSakit";
+            lblJumlahSakit.Size = new Size(155, 24);
+            lblJumlahSakit.TabIndex = 3;
+            lblJumlahSakit.Text = "JUMLAH AYAM SAKIT";
             // 
             // txtJumlahBaik
             // 
             txtJumlahBaik.Location = new Point(260, 48);
             txtJumlahBaik.Name = "txtJumlahBaik";
-            txtJumlahBaik.PlaceholderText = "Total jumlah ayam";
+            txtJumlahBaik.PlaceholderText = "Jumlah ayam baik";
             txtJumlahBaik.Size = new Size(155, 27);
-            txtJumlahBaik.TabIndex = 3;
+            txtJumlahBaik.TabIndex = 4;
             // 
             // txtJumlahSakit
             // 
@@ -119,7 +141,7 @@ namespace PROJEKKKK_PBOO.View
             txtJumlahSakit.Name = "txtJumlahSakit";
             txtJumlahSakit.PlaceholderText = "Jumlah ayam sakit";
             txtJumlahSakit.Size = new Size(155, 27);
-            txtJumlahSakit.TabIndex = 4;
+            txtJumlahSakit.TabIndex = 5;
             // 
             // lblKeterangan
             // 
@@ -263,17 +285,17 @@ namespace PROJEKKKK_PBOO.View
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             dgvAyam.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvAyam.ColumnHeadersHeight = 38;
-            dgvAyam.Columns.AddRange(new DataGridViewColumn[] { colTanggal, colGejala, colAyam, colSakit });
+            dgvAyam.Columns.AddRange(new DataGridViewColumn[] { colTanggal, colGejala, colAyam, colSakit, colTanggalPrediksi, colPrediksiMati, colDataAcuan });
             dgvAyam.EnableHeadersVisualStyles = false;
             dgvAyam.GridColor = Color.FromArgb(225, 232, 240);
-            dgvAyam.Location = new Point(24, 418);
+            dgvAyam.Location = new Point(24, 420);
             dgvAyam.Name = "dgvAyam";
             dgvAyam.ReadOnly = true;
             dgvAyam.RowHeadersVisible = false;
             dgvAyam.RowHeadersWidth = 51;
             dgvAyam.RowTemplate.Height = 34;
             dgvAyam.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvAyam.Size = new Size(1240, 310);
+            dgvAyam.Size = new Size(1240, 308);
             dgvAyam.TabIndex = 20;
             dgvAyam.CellContentClick += dgvAyam_CellContentClick;
             // 
@@ -305,6 +327,27 @@ namespace PROJEKKKK_PBOO.View
             colSakit.Name = "colSakit";
             colSakit.ReadOnly = true;
             // 
+            // colTanggalPrediksi
+            // 
+            colTanggalPrediksi.HeaderText = "PREDIKSI TANGGAL BERIKUTNYA";
+            colTanggalPrediksi.MinimumWidth = 6;
+            colTanggalPrediksi.Name = "colTanggalPrediksi";
+            colTanggalPrediksi.ReadOnly = true;
+            // 
+            // colPrediksiMati
+            // 
+            colPrediksiMati.HeaderText = "ESTIMASI AYAM MATI";
+            colPrediksiMati.MinimumWidth = 6;
+            colPrediksiMati.Name = "colPrediksiMati";
+            colPrediksiMati.ReadOnly = true;
+            // 
+            // colDataAcuan
+            // 
+            colDataAcuan.HeaderText = "DATA ACUAN (HARI)";
+            colDataAcuan.MinimumWidth = 6;
+            colDataAcuan.Name = "colDataAcuan";
+            colDataAcuan.ReadOnly = true;
+            // 
             // MonitoringAyam
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -330,9 +373,5 @@ namespace PROJEKKKK_PBOO.View
             ResumeLayout(false);
         }
 
-        private DataGridViewTextBoxColumn colTanggal;
-        private DataGridViewTextBoxColumn colGejala;
-        private DataGridViewTextBoxColumn colAyam;
-        private DataGridViewTextBoxColumn colSakit;
     }
 }

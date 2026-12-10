@@ -11,6 +11,7 @@ namespace PROJEKKKK_PBOO.View
     public partial class MonitoringAyam : Form
     {
         private readonly AyamController _controller = new AyamController();
+        private readonly PrediksiAyamController _prediksiController = new PrediksiAyamController();
 
         public MonitoringAyam()
         {
@@ -62,6 +63,7 @@ namespace PROJEKKKK_PBOO.View
             List<IGrouping<DateTime, DataAyam>> hasil = perTanggal
                 .OrderByDescending(grup => grup.Key)
                 .ToList();
+            IReadOnlyList<HasilPrediksiAyam> riwayatPrediksi = _prediksiController.AmbilRiwayatPrediksi();
             dgvAyam.Rows.Clear();
             foreach (IGrouping<DateTime, DataAyam> grup in hasil)
             {
@@ -73,12 +75,16 @@ namespace PROJEKKKK_PBOO.View
                     .Select(item => item.Keterangan.Trim())
                     .Where(teks => teks.Length > 0)
                     .Distinct());
+                HasilPrediksiAyam? prediksi = riwayatPrediksi.FirstOrDefault(item => item.Tanggal.Date == grup.Key);
 
                 int index = dgvAyam.Rows.Add(
                     grup.Key.ToString("dd-MM-yyyy"),
                     keterangan,
                     totalHarian.ToString("N0", CultureInfo.CurrentCulture),
-                    jumlahSakit.ToString("N0", CultureInfo.CurrentCulture));
+                    jumlahSakit.ToString("N0", CultureInfo.CurrentCulture),
+                    prediksi?.TanggalPrediksi.ToString("dd-MM-yyyy") ?? "-",
+                    prediksi?.PerkiraanAyamMati.ToString("N0", CultureInfo.CurrentCulture) ?? "-",
+                    prediksi?.JumlahDataAcuan.ToString(CultureInfo.CurrentCulture) ?? "-");
                 dgvAyam.Rows[index].Tag = grup.Key;
             }
 
